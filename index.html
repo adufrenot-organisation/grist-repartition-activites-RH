@@ -2,19 +2,19 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Répartition activités · V1.8</title>
-<link rel="stylesheet" href="styles.css">
+<title>Répartition activités · V1.9</title>
+<link rel="stylesheet" href="styles.css?v=1.9">
 <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
 </head>
 <body>
 <div class="shell sidebar-collapsed" id="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="mark">RH</div><div><strong data-label-key="APP_TITLE">Répartition activités</strong><small data-app-version>V1.8</small></div></div>
+    <div class="brand"><div class="mark">RH</div><div><strong data-label-key="APP_TITLE">Répartition activités</strong><small data-app-version>V1.9</small></div></div>
     <button id="sidebarToggle" class="sidebar-toggle" type="button" title="Ouvrir le menu" aria-label="Ouvrir le menu">☰</button>
     <div class="nav-title" data-label-key="SECTION_SPACE">MON ESPACE</div>
     <button class="nav active" data-view="space">⌂ <span data-label-key="MENU_SPACE">Ma saisie</span></button>
     <button class="nav" data-view="history">▤ <span data-label-key="MENU_HISTORY">Mon suivi</span></button>
-    <div id="managerNav" class="hidden"><button class="nav" data-view="teamhistory">▦ <span data-label-key="MENU_TEAM_HISTORY">Suivi collaborateurs</span></button></div>
+    <div id="managerNav" class="hidden"><button class="nav" data-view="teamhistory">▦ <span data-label-key="MENU_TEAM_HISTORY">Mon équipe</span></button></div>
     <button class="nav" data-view="myreports">▥ <span data-label-key="MENU_MYREPORTS">Mes reports</span></button>
     <div id="reportingNav" class="hidden">
       <div class="nav-title" data-label-key="SECTION_REPORTING">REPORTING</div>
@@ -58,7 +58,7 @@
 
 
       <section id="view-teamhistory" class="view">
-        <div class="pagehead"><div><span class="pill">SUIVI</span><h2>Suivi collaborateurs</h2><p>Consultez les répartitions des ressources de votre périmètre.</p></div></div>
+        <div class="pagehead"><div><span class="pill">SUIVI</span><h2>Mon équipe</h2><p>Consultez les répartitions des ressources de votre périmètre.</p></div></div>
         <div class="card report-controls">
           <label>Ressource<select id="teamHistoryResource"><option value="">Toutes les ressources</option></select></label>
           <label>Du<input id="teamHistoryStart" type="date"></label>
@@ -108,10 +108,12 @@
       <section id="view-mapping" class="view admin-view">
         <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Projets / Activités</h2><p>Choisissez les activités disponibles pour chaque projet.</p></div></div>
         <div class="card"><label class="select-block">Projet<select id="mappingProject"></select></label><div id="mappingRows" class="check-grid"></div><div class="actions"><button id="saveMapping" class="primary">Enregistrer</button></div></div>
+        <div class="card"><div class="section-head"><div><h3>Récapitulatif Projet / Activités</h3><p>Vue globale des associations actuellement actives.</p></div></div><div class="tablewrap"><table><thead><tr><th>Projet</th><th>Activités affectées</th><th>Nb</th></tr></thead><tbody id="mappingSummaryRows"></tbody></table></div></div>
       </section>
       <section id="view-teams" class="view admin-view">
         <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Projets / Équipes</h2><p>Affectez les projets aux équipes autorisées.</p></div></div>
         <div class="card"><label class="select-block">Projet<select id="teamProject"></select></label><div id="teamRows" class="check-grid"></div><div class="actions"><button id="saveTeams" class="primary">Enregistrer</button></div></div>
+        <div class="card"><div class="section-head"><div><h3>Récapitulatif Projet / Équipes</h3><p>Vue globale des affectations actuellement actives.</p></div></div><div class="tablewrap"><table><thead><tr><th>Projet</th><th>Équipes affectées</th><th>Nb</th></tr></thead><tbody id="teamSummaryRows"></tbody></table></div></div>
       </section>
 
       <section id="view-labels" class="view admin-view">
@@ -127,5 +129,5 @@
     </div>
   </main>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=1.9"></script>
 </body></html>

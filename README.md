@@ -1,4 +1,4 @@
-# Répartition activités RH — V1.8
+# Répartition activités RH — V1.9
 
 Module Grist de répartition prévisionnelle des jours de présence par projet et activité.
 
@@ -39,3 +39,10 @@ Tous les textes de la sidebar sont administrables par le OWNER via PARAM_LIBELLE
 
 ## V1.8
 Ajout du suivi collaborateurs pour MANAGER et OWNER.
+
+
+## V1.9
+- Menu Manager/OWNER renommé **Mon équipe**.
+- Ajout des tableaux récapitulatifs Projet / Activités et Projet / Équipes.
+- Cache-busting sur `app.js` et `styles.css` pour éviter le chargement d’une ancienne version via GitHub/Grist.
+- La page Administration > Libellés menus reste accessible au OWNER.
