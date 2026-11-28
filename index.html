@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Répartition activités · V1.1</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="mark">RH</div><div><strong>Répartition activités</strong><small>V1.1</small></div></div>
+    <div class="nav-title">MON ESPACE</div>
+    <button class="nav active" data-view="space">⌂ <span>Ma saisie</span></button>
+    <button class="nav" data-view="history">▤ <span>Mon suivi</span></button>
+    <div id="reportingNav" class="hidden">
+      <div class="nav-title">REPORTING</div>
+      <button class="nav" data-view="reporting">▥ <span>Reporting</span></button>
+    </div>
+    <div id="adminNav" class="hidden">
+      <div class="nav-title">ADMINISTRATION</div>
+      <button class="nav" data-view="projects">◇ <span>Projets</span></button>
+      <button class="nav" data-view="activities">▦ <span>Activités</span></button>
+      <button class="nav" data-view="mapping">↔ <span>Projets / Activités</span></button>
+      <button class="nav" data-view="teams">♧ <span>Projets / Équipes</span></button>
+      <button class="nav" data-view="setup">⚙ <span>Initialisation</span></button>
+    </div>
+  </aside>
+  <main class="content">
+    <header class="topbar"><div><div class="eyebrow">ESPACE COLLABORATEUR</div><h1 id="pageTitle">Ma répartition</h1><p id="identity">Identification…</p></div><button id="refresh" class="iconbtn" title="Actualiser">↻</button></header>
+    <div id="fatal" class="alert danger hidden"></div>
+    <div id="app" class="hidden">
+      <section id="view-space" class="view active">
+        <div class="periodbar card">
+          <div class="period-fields"><label>Du<input id="periodStart" type="date"></label><label>Au<input id="periodEnd" type="date"></label><button id="loadPeriod" class="secondary">Charger</button></div>
+          <div class="capacity"><div><small>Présence disponible</small><strong id="capacityDays">—</strong><span>jours</span></div><div><small>Répartition</small><strong id="totalPercent">0 %</strong><span id="percentState">à compléter</span></div><div><small>Jours affectés</small><strong id="allocatedDays">0</strong><span>jours</span></div></div>
+          <div class="progress"><div id="progressFill"></div></div>
+        </div>
+        <div id="spaceMsg" class="alert hidden"></div>
+        <div class="card">
+          <div class="section-head"><div><h2>Répartition de la période</h2><p>Le total doit être exactement égal à 100 % pour enregistrer.</p></div><button id="addLine" class="primary">＋ Ajouter une affectation</button></div>
+          <div id="allocationRows" class="allocation-list"></div>
+          <div class="allocation-total"><span>Total</span><strong id="footerPercent">0 %</strong><span id="footerDays">0 j</span></div>
+          <div class="actions"><button id="saveAllocations" class="primary" disabled>Enregistrer la répartition</button></div>
+        </div>
+      </section>
+
+      <section id="view-history" class="view">
+        <div class="pagehead"><div><span class="pill">SUIVI</span><h2>Mon suivi</h2><p>Historique de vos répartitions enregistrées.</p></div></div>
+        <div class="card"><div class="tablewrap"><table><thead><tr><th>Période</th><th>Projet</th><th>Activité</th><th>%</th><th>Jours</th><th>Saisie</th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+      </section>
+
+
+      <section id="view-reporting" class="view">
+        <div class="pagehead"><div><span class="pill">REPORTING</span><h2>Reporting</h2><p>Construisez un rapport sur les affectations ou la capacité de présence.</p></div><button id="exportReport" class="secondary">Exporter CSV</button></div>
+        <div id="reportMsg" class="alert hidden"></div>
+        <div class="card report-controls">
+          <label>Source<select id="reportSource"><option value="allocations">Affectations activités</option><option value="capacity">Capacité de présence</option></select></label>
+          <label>Du<input id="reportStart" type="date"></label>
+          <label>Au<input id="reportEnd" type="date"></label>
+          <label>Dimension<select id="reportDimension"></select></label>
+          <label>Mesure<select id="reportMeasure"></select></label>
+          <label>Type<select id="reportChart"><option value="bar">Barres</option><option value="line">Courbe</option><option value="pie">Camembert</option></select></label>
+          <label>Équipe<select id="reportTeam"><option value="">Toutes</option></select></label>
+          <label>Ressource<select id="reportResource"><option value="">Toutes</option></select></label>
+          <label>Projet<select id="reportProject"><option value="">Tous</option></select></label>
+          <label>Activité<select id="reportActivity"><option value="">Toutes</option></select></label>
+          <div class="report-run"><button id="runReport" class="primary">Générer</button></div>
+        </div>
+        <div class="report-grid">
+          <div class="card"><div class="section-head"><div><h2 id="reportTitle">Rapport</h2><p id="reportSubtitle">Configurez puis générez le rapport.</p></div></div><div id="reportChartBox" class="chart-box"><div class="empty-state">Aucune donnée affichée.</div></div></div>
+          <div class="card"><h3>Données agrégées</h3><div class="tablewrap"><table><thead><tr><th id="reportDimHeader">Dimension</th><th id="reportMeasureHeader">Valeur</th></tr></thead><tbody id="reportRows"><tr><td colspan="2">Aucun rapport généré.</td></tr></tbody></table></div></div>
+        </div>
+      </section>
+
+      <section id="view-projects" class="view admin-view">
+        <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Projets</h2><p>Référentiel des projets.</p></div><button id="newProject" class="primary">＋ Nouveau projet</button></div>
+        <div id="projectMsg" class="alert hidden"></div><div class="card"><div id="projectRows"></div></div>
+      </section>
+      <section id="view-activities" class="view admin-view">
+        <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Activités</h2><p>Référentiel des activités.</p></div><button id="newActivity" class="primary">＋ Nouvelle activité</button></div>
+        <div id="activityMsg" class="alert hidden"></div><div class="card"><div id="activityRows"></div></div>
+      </section>
+      <section id="view-mapping" class="view admin-view">
+        <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Projets / Activités</h2><p>Choisissez les activités disponibles pour chaque projet.</p></div></div>
+        <div class="card"><label class="select-block">Projet<select id="mappingProject"></select></label><div id="mappingRows" class="check-grid"></div><div class="actions"><button id="saveMapping" class="primary">Enregistrer</button></div></div>
+      </section>
+      <section id="view-teams" class="view admin-view">
+        <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Projets / Équipes</h2><p>Affectez les projets aux équipes autorisées.</p></div></div>
+        <div class="card"><label class="select-block">Projet<select id="teamProject"></select></label><div id="teamRows" class="check-grid"></div><div class="actions"><button id="saveTeams" class="primary">Enregistrer</button></div></div>
+      </section>
+      <section id="view-setup" class="view admin-view">
+        <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Initialisation</h2><p>Création des tables du module et chargement du référentiel initial.</p></div></div>
+        <div id="setupMsg" class="alert hidden"></div>
+        <div class="card setup-card"><h3>Tables du module</h3><p>PROJETS, ACTIVITES, PROJETS_ACTIVITES, PROJETS_EQUIPES et AFFECTATIONS_ACTIVITES.</p><button id="initModule" class="primary">Initialiser / compléter le module</button></div>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>

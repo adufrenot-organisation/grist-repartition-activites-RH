@@ -1,0 +1,12 @@
+﻿Code_Activite,Libelle,Actif,Commentaire
+PILOTAGE_GESTION_D_EQUIPE_RELATIONS_PARTENAIRES,Pilotage / gestion d'équipe / relations partenaires,true,
+DEVELOPPEMENTS,Développements,true,
+DEVOPS,DevOps,true,
+RECETTES,Recettes,true,
+ATELIERS_CEREMONIES_PARTAGES,Ateliers / cérémonies / partages,true,
+RELATIONS_CLIENTS_SUPPORT,Relations clients / support,true,
+GESTION_D_INCIDENT,Gestion d'incident,true,
+COACHING_ACTIVITES_EXTERNES,Coaching / activités externes,true,
+VEILLE_FONCTIONNEL_INFRA,"Veille (fonctionnel, infra, ...)",true,
+GESTION_DE_L_INFRASTRUCTURE,Gestion de l'infrastructure,true,
+DIVERS,Divers,true,
