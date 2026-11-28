@@ -1,4 +1,4 @@
-# Répartition activités RH — V1.7
+# Répartition activités RH — V1.8
 
 Module Grist de répartition prévisionnelle des jours de présence par projet et activité.
 
@@ -35,3 +35,7 @@ Le OWNER dispose de **Administration > Libellés menus**. Les intitulés sont st
 
 ## V1.7
 Tous les textes de la sidebar sont administrables par le OWNER via PARAM_LIBELLES_APPLICATION, sauf le numéro de version technique.
+
+
+## V1.8
+Ajout du suivi collaborateurs pour MANAGER et OWNER.

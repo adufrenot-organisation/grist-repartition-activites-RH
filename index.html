@@ -2,18 +2,19 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Répartition activités · V1.7</title>
+<title>Répartition activités · V1.8</title>
 <link rel="stylesheet" href="styles.css">
 <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
 </head>
 <body>
 <div class="shell sidebar-collapsed" id="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="mark">RH</div><div><strong data-label-key="APP_TITLE">Répartition activités</strong><small data-app-version>V1.7</small></div></div>
+    <div class="brand"><div class="mark">RH</div><div><strong data-label-key="APP_TITLE">Répartition activités</strong><small data-app-version>V1.8</small></div></div>
     <button id="sidebarToggle" class="sidebar-toggle" type="button" title="Ouvrir le menu" aria-label="Ouvrir le menu">☰</button>
     <div class="nav-title" data-label-key="SECTION_SPACE">MON ESPACE</div>
     <button class="nav active" data-view="space">⌂ <span data-label-key="MENU_SPACE">Ma saisie</span></button>
     <button class="nav" data-view="history">▤ <span data-label-key="MENU_HISTORY">Mon suivi</span></button>
+    <div id="managerNav" class="hidden"><button class="nav" data-view="teamhistory">▦ <span data-label-key="MENU_TEAM_HISTORY">Suivi collaborateurs</span></button></div>
     <button class="nav" data-view="myreports">▥ <span data-label-key="MENU_MYREPORTS">Mes reports</span></button>
     <div id="reportingNav" class="hidden">
       <div class="nav-title" data-label-key="SECTION_REPORTING">REPORTING</div>
@@ -54,6 +55,17 @@
       </section>
 
 
+
+
+      <section id="view-teamhistory" class="view">
+        <div class="pagehead"><div><span class="pill">SUIVI</span><h2>Suivi collaborateurs</h2><p>Consultez les répartitions des ressources de votre périmètre.</p></div></div>
+        <div class="card report-controls">
+          <label>Ressource<select id="teamHistoryResource"><option value="">Toutes les ressources</option></select></label>
+          <label>Du<input id="teamHistoryStart" type="date"></label>
+          <label>Au<input id="teamHistoryEnd" type="date"></label>
+        </div>
+        <div class="card"><div class="tablewrap"><table><thead><tr><th>Ressource</th><th>Période</th><th>Projet</th><th>Activité</th><th>%</th><th>Jours</th><th>Saisie</th></tr></thead><tbody id="teamHistoryRows"></tbody></table></div></div>
+      </section>
 
       <section id="view-myreports" class="view">
         <div class="pagehead"><div><span class="pill">MON ESPACE</span><h2>Mes reports</h2><p>Reports publiés pour votre profil. Les données restent limitées à votre périmètre d'accès.</p></div></div>
