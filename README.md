@@ -25,3 +25,6 @@ Les données affichées dans **Mes reports** respectent toujours le périmètre 
 ## Tables du module
 
 `PROJETS`, `ACTIVITES`, `PROJETS_ACTIVITES`, `PROJETS_EQUIPES`, `AFFECTATIONS_ACTIVITES`, `REPORTS_ACTIVITES`.
+
+## V1.5
+Le package inclut désormais `REPORTS_ACTIVITES.csv` pour une création/import manuel de la table de reports.
