@@ -1,14 +1,17 @@
-Cle,Libelle,Actif,Commentaire
-SECTION_SPACE,MON ESPACE,true,Section menu
-MENU_SPACE,Ma saisie,true,Menu Mon espace
-MENU_HISTORY,Mon suivi,true,Menu Mon espace
-MENU_MYREPORTS,Mes reports,true,Menu Mon espace
-SECTION_REPORTING,REPORTING,true,Section menu
-MENU_REPORTING,Reporting,true,Menu Reporting
-SECTION_ADMIN,ADMINISTRATION,true,Section menu
-MENU_PROJECTS,Projets,true,Menu Administration
-MENU_ACTIVITIES,Activités,true,Menu Administration
-MENU_MAPPING,Projets / Activités,true,Menu Administration
-MENU_TEAMS,Projets / Équipes,true,Menu Administration
-MENU_LABELS,Libellés menus,true,Menu Administration
-MENU_SETUP,Initialisation,true,Menu Administration
+﻿Cle,Libelle,Actif,Commentaire
+APP_TITLE,Répartition activités,true,Titre affiché en haut du menu
+TOGGLE_OPEN,Ouvrir le menu,true,Infobulle du bouton lorsque le menu est réduit
+TOGGLE_CLOSE,Réduire le menu,true,Infobulle du bouton lorsque le menu est ouvert
+SECTION_SPACE,MON ESPACE,true,Titre section du menu
+MENU_SPACE,Ma saisie,true,Entrée menu Mon espace
+MENU_HISTORY,Mon suivi,true,Entrée menu Mon espace
+MENU_MYREPORTS,Mes reports,true,Entrée menu Mon espace
+SECTION_REPORTING,REPORTING,true,Titre section Reporting
+MENU_REPORTING,Reporting,true,Entrée menu Reporting
+SECTION_ADMIN,ADMINISTRATION,true,Titre section Administration
+MENU_PROJECTS,Projets,true,Entrée menu Administration
+MENU_ACTIVITIES,Activités,true,Entrée menu Administration
+MENU_MAPPING,Projets / Activités,true,Entrée menu Administration
+MENU_TEAMS,Projets / Équipes,true,Entrée menu Administration
+MENU_LABELS,Libellés menus,true,Entrée menu Administration
+MENU_SETUP,Initialisation,true,Entrée menu Administration

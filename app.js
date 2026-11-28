@@ -1,15 +1,29 @@
-const VERSION="V1.6";
+const VERSION="V1.7";
 const T={resources:"Ressources",admins:"ADMIN_PORTAIL",identity:"SESSION_IDENTITE",planning:"PLANNING_PRESENCE",motifs:"Motifs_RH",presenceMap:"PARAM_MOTIFS_PRESENCE",projects:"PROJETS",activities:"ACTIVITES",projectActivities:"PROJETS_ACTIVITES",projectTeams:"PROJETS_EQUIPES",allocations:"AFFECTATIONS_ACTIVITES",reports:"REPORTS_ACTIVITES",labels:"PARAM_LIBELLES_APPLICATION"};
 const S={person:null,user:null,isOwner:false,isManager:false,resources:[],projects:[],activities:[],projectActivities:[],projectTeams:[],allocations:[],planning:[],motifs:[],presenceMap:[],draft:[],capacity:0,reportData:[],reports:[],labels:[],currentReportId:0};
 
 const DEFAULT_LABELS={
+ APP_TITLE:"Répartition activités",
+ TOGGLE_OPEN:"Ouvrir le menu",TOGGLE_CLOSE:"Réduire le menu",
  SECTION_SPACE:"MON ESPACE",MENU_SPACE:"Ma saisie",MENU_HISTORY:"Mon suivi",MENU_MYREPORTS:"Mes reports",
  SECTION_REPORTING:"REPORTING",MENU_REPORTING:"Reporting",SECTION_ADMIN:"ADMINISTRATION",MENU_PROJECTS:"Projets",
  MENU_ACTIVITIES:"Activités",MENU_MAPPING:"Projets / Activités",MENU_TEAMS:"Projets / Équipes",MENU_LABELS:"Libellés menus",MENU_SETUP:"Initialisation"
 };
-const LABEL_ZONES={SECTION_SPACE:"Section",MENU_SPACE:"Mon espace",MENU_HISTORY:"Mon espace",MENU_MYREPORTS:"Mon espace",SECTION_REPORTING:"Section",MENU_REPORTING:"Reporting",SECTION_ADMIN:"Section",MENU_PROJECTS:"Administration",MENU_ACTIVITIES:"Administration",MENU_MAPPING:"Administration",MENU_TEAMS:"Administration",MENU_LABELS:"Administration",MENU_SETUP:"Administration"};
+const LABEL_ZONES={
+ APP_TITLE:"En-tête du menu",TOGGLE_OPEN:"Bouton menu",TOGGLE_CLOSE:"Bouton menu",
+ SECTION_SPACE:"Section",MENU_SPACE:"Mon espace",MENU_HISTORY:"Mon espace",MENU_MYREPORTS:"Mon espace",
+ SECTION_REPORTING:"Section",MENU_REPORTING:"Reporting",SECTION_ADMIN:"Section",MENU_PROJECTS:"Administration",
+ MENU_ACTIVITIES:"Administration",MENU_MAPPING:"Administration",MENU_TEAMS:"Administration",MENU_LABELS:"Administration",MENU_SETUP:"Administration"
+};
 function appLabel(key){const r=S.labels.find(x=>norm(F(x,"Cle"))===key&&F(x,"Actif")!==false);return norm(F(r,"Libelle"))||DEFAULT_LABELS[key]||key}
-function applyAppLabels(){document.querySelectorAll("[data-label-key]").forEach(el=>{el.textContent=appLabel(el.dataset.labelKey)});const active=document.querySelector('.nav.active')?.dataset.view;if(active)$("pageTitle").textContent=viewTitle(active)}
+function applyAppLabels(){
+ document.querySelectorAll("[data-label-key]").forEach(el=>{el.textContent=appLabel(el.dataset.labelKey)});
+ const brand=document.querySelector('[data-label-key="APP_TITLE"]');if(brand)brand.textContent=appLabel("APP_TITLE");
+ const versionEl=document.querySelector('[data-app-version]');if(versionEl)versionEl.textContent=VERSION;
+ const active=document.querySelector('.nav.active')?.dataset.view;if(active)$("pageTitle").textContent=viewTitle(active);
+ syncSidebarToggleLabel();
+}
+function syncSidebarToggleLabel(){const shell=$("shell"),btn=$("sidebarToggle");if(!shell||!btn)return;const c=shell.classList.contains("sidebar-collapsed"),label=appLabel(c?"TOGGLE_OPEN":"TOGGLE_CLOSE");btn.title=label;btn.setAttribute("aria-label",label)}
 function viewTitle(name){const map={space:"MENU_SPACE",history:"MENU_HISTORY",myreports:"MENU_MYREPORTS",reporting:"MENU_REPORTING",projects:"MENU_PROJECTS",activities:"MENU_ACTIVITIES",mapping:"MENU_MAPPING",teams:"MENU_TEAMS",labels:"MENU_LABELS",setup:"MENU_SETUP"};return map[name]?appLabel(map[name]):"Répartition activités"}
 
 const $=id=>document.getElementById(id); const norm=v=>String(v??"").trim(); const email=v=>norm(v).toLowerCase();
@@ -133,7 +147,7 @@ function initSidebar(){
  const saved=sessionStorage.getItem("activitiesSidebarCollapsed");
  const collapsed=saved===null?true:saved==="1";
  shell.classList.toggle("sidebar-collapsed",collapsed);
- const sync=()=>{const c=shell.classList.contains("sidebar-collapsed");btn.title=c?"Ouvrir le menu":"Réduire le menu";btn.setAttribute("aria-label",btn.title)};
+ const sync=()=>syncSidebarToggleLabel();
  sync();
  btn.onclick=()=>{shell.classList.toggle("sidebar-collapsed");sessionStorage.setItem("activitiesSidebarCollapsed",shell.classList.contains("sidebar-collapsed")?"1":"0");sync()};
 }

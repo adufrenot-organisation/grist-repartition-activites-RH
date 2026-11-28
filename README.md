@@ -1,4 +1,4 @@
-# Répartition activités RH — V1.4
+# Répartition activités RH — V1.7
 
 Module Grist de répartition prévisionnelle des jours de présence par projet et activité.
 
@@ -31,3 +31,7 @@ Le package inclut désormais `REPORTS_ACTIVITES.csv` pour une création/import m
 
 ## V1.6 — Personnalisation des menus
 Le OWNER dispose de **Administration > Libellés menus**. Les intitulés sont stockés dans `PARAM_LIBELLES_APPLICATION` et peuvent être modifiés sans changer le code. L'initialisation crée et précharge la table. Le CSV `PARAM_LIBELLES_APPLICATION.csv` est également fourni pour une création manuelle.
+
+
+## V1.7
+Tous les textes de la sidebar sont administrables par le OWNER via PARAM_LIBELLES_APPLICATION, sauf le numéro de version technique.
