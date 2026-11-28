@@ -34,3 +34,11 @@ Ressource (Ref:Ressources), Date_Debut (Date), Date_Fin (Date), Projet (Ref:PROJ
 - Audience_Managers Bool
 - Date_MAJ DateTime
 - Cree_Par Text
+
+## PARAM_LIBELLES_APPLICATION
+- `Cle` Text
+- `Libelle` Text
+- `Actif` Bool
+- `Commentaire` Text
+
+Cette table contient les libellés configurables des sections et entrées du menu de l'application.

@@ -28,3 +28,6 @@ Les données affichées dans **Mes reports** respectent toujours le périmètre 
 
 ## V1.5
 Le package inclut désormais `REPORTS_ACTIVITES.csv` pour une création/import manuel de la table de reports.
+
+## V1.6 — Personnalisation des menus
+Le OWNER dispose de **Administration > Libellés menus**. Les intitulés sont stockés dans `PARAM_LIBELLES_APPLICATION` et peuvent être modifiés sans changer le code. L'initialisation crée et précharge la table. Le CSV `PARAM_LIBELLES_APPLICATION.csv` est également fourni pour une création manuelle.

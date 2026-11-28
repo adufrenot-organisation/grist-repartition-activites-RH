@@ -2,30 +2,31 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Répartition activités · V1.4</title>
+<title>Répartition activités · V1.6</title>
 <link rel="stylesheet" href="styles.css">
 <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
 </head>
 <body>
 <div class="shell sidebar-collapsed" id="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="mark">RH</div><div><strong>Répartition activités</strong><small>V1.4</small></div></div>
+    <div class="brand"><div class="mark">RH</div><div><strong>Répartition activités</strong><small>V1.6</small></div></div>
     <button id="sidebarToggle" class="sidebar-toggle" type="button" title="Ouvrir le menu" aria-label="Ouvrir le menu">☰</button>
-    <div class="nav-title">MON ESPACE</div>
-    <button class="nav active" data-view="space">⌂ <span>Ma saisie</span></button>
-    <button class="nav" data-view="history">▤ <span>Mon suivi</span></button>
-    <button class="nav" data-view="myreports">▥ <span>Mes reports</span></button>
+    <div class="nav-title" data-label-key="SECTION_SPACE">MON ESPACE</div>
+    <button class="nav active" data-view="space">⌂ <span data-label-key="MENU_SPACE">Ma saisie</span></button>
+    <button class="nav" data-view="history">▤ <span data-label-key="MENU_HISTORY">Mon suivi</span></button>
+    <button class="nav" data-view="myreports">▥ <span data-label-key="MENU_MYREPORTS">Mes reports</span></button>
     <div id="reportingNav" class="hidden">
-      <div class="nav-title">REPORTING</div>
-      <button class="nav" data-view="reporting">▥ <span>Reporting</span></button>
+      <div class="nav-title" data-label-key="SECTION_REPORTING">REPORTING</div>
+      <button class="nav" data-view="reporting">▥ <span data-label-key="MENU_REPORTING">Reporting</span></button>
     </div>
     <div id="adminNav" class="hidden">
-      <div class="nav-title">ADMINISTRATION</div>
-      <button class="nav" data-view="projects">◇ <span>Projets</span></button>
-      <button class="nav" data-view="activities">▦ <span>Activités</span></button>
-      <button class="nav" data-view="mapping">↔ <span>Projets / Activités</span></button>
-      <button class="nav" data-view="teams">♧ <span>Projets / Équipes</span></button>
-      <button class="nav" data-view="setup">⚙ <span>Initialisation</span></button>
+      <div class="nav-title" data-label-key="SECTION_ADMIN">ADMINISTRATION</div>
+      <button class="nav" data-view="projects">◇ <span data-label-key="MENU_PROJECTS">Projets</span></button>
+      <button class="nav" data-view="activities">▦ <span data-label-key="MENU_ACTIVITIES">Activités</span></button>
+      <button class="nav" data-view="mapping">↔ <span data-label-key="MENU_MAPPING">Projets / Activités</span></button>
+      <button class="nav" data-view="teams">♧ <span data-label-key="MENU_TEAMS">Projets / Équipes</span></button>
+      <button class="nav" data-view="labels">✎ <span data-label-key="MENU_LABELS">Libellés menus</span></button>
+      <button class="nav" data-view="setup">⚙ <span data-label-key="MENU_SETUP">Initialisation</span></button>
     </div>
   </aside>
   <main class="content">
@@ -100,10 +101,16 @@
         <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Projets / Équipes</h2><p>Affectez les projets aux équipes autorisées.</p></div></div>
         <div class="card"><label class="select-block">Projet<select id="teamProject"></select></label><div id="teamRows" class="check-grid"></div><div class="actions"><button id="saveTeams" class="primary">Enregistrer</button></div></div>
       </section>
+
+      <section id="view-labels" class="view admin-view">
+        <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Libellés des menus</h2><p>Personnalisez les intitulés du menu et des titres de pages pour toute l’application.</p></div><button id="resetLabels" class="secondary">Restaurer les valeurs par défaut</button></div>
+        <div id="labelsMsg" class="alert hidden"></div>
+        <div class="card"><div class="tablewrap"><table><thead><tr><th>Zone</th><th>Clé</th><th>Libellé affiché</th><th>Action</th></tr></thead><tbody id="labelRows"></tbody></table></div></div>
+      </section>
       <section id="view-setup" class="view admin-view">
         <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Initialisation</h2><p>Création des tables du module et chargement du référentiel initial.</p></div></div>
         <div id="setupMsg" class="alert hidden"></div>
-        <div class="card setup-card"><h3>Tables du module</h3><p>PROJETS, ACTIVITES, PROJETS_ACTIVITES, PROJETS_EQUIPES, AFFECTATIONS_ACTIVITES et REPORTS_ACTIVITES.</p><button id="initModule" class="primary">Initialiser / compléter le module</button></div>
+        <div class="card setup-card"><h3>Tables du module</h3><p>PROJETS, ACTIVITES, PROJETS_ACTIVITES, PROJETS_EQUIPES, AFFECTATIONS_ACTIVITES, REPORTS_ACTIVITES et PARAM_LIBELLES_APPLICATION.</p><button id="initModule" class="primary">Initialiser / compléter le module</button></div>
       </section>
     </div>
   </main>

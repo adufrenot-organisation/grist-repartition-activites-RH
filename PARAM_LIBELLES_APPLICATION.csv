@@ -1,0 +1,14 @@
+Cle,Libelle,Actif,Commentaire
+SECTION_SPACE,MON ESPACE,true,Section menu
+MENU_SPACE,Ma saisie,true,Menu Mon espace
+MENU_HISTORY,Mon suivi,true,Menu Mon espace
+MENU_MYREPORTS,Mes reports,true,Menu Mon espace
+SECTION_REPORTING,REPORTING,true,Section menu
+MENU_REPORTING,Reporting,true,Menu Reporting
+SECTION_ADMIN,ADMINISTRATION,true,Section menu
+MENU_PROJECTS,Projets,true,Menu Administration
+MENU_ACTIVITIES,Activités,true,Menu Administration
+MENU_MAPPING,Projets / Activités,true,Menu Administration
+MENU_TEAMS,Projets / Équipes,true,Menu Administration
+MENU_LABELS,Libellés menus,true,Menu Administration
+MENU_SETUP,Initialisation,true,Menu Administration
