@@ -14,3 +14,23 @@ Projet (Ref:PROJETS), Equipe_Code (Text), Actif (Bool)
 
 ## AFFECTATIONS_ACTIVITES
 Ressource (Ref:Ressources), Date_Debut (Date), Date_Fin (Date), Projet (Ref:PROJETS), Activite (Ref:ACTIVITES), Pourcentage (Int), Nb_Jours (Int), Date_Saisie (DateTime:UTC), Commentaire (Text)
+
+## REPORTS_ACTIVITES
+- Nom Text
+- Description Text
+- Source Text
+- Date_Debut Date
+- Date_Fin Date
+- Dimension Text
+- Mesure Text
+- Type_Graphique Text
+- Regroupement Text
+- Filtre_Equipe Text
+- Filtre_Ressource Ref -> Ressources
+- Filtre_Projet Ref -> PROJETS
+- Filtre_Activite Ref -> ACTIVITES
+- Publie Bool
+- Audience_Utilisateurs Bool
+- Audience_Managers Bool
+- Date_MAJ DateTime
+- Cree_Par Text

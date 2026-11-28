@@ -2,17 +2,19 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Répartition activités · V1.1</title>
+<title>Répartition activités · V1.4</title>
 <link rel="stylesheet" href="styles.css">
 <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
 </head>
 <body>
-<div class="shell">
+<div class="shell sidebar-collapsed" id="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="mark">RH</div><div><strong>Répartition activités</strong><small>V1.1</small></div></div>
+    <div class="brand"><div class="mark">RH</div><div><strong>Répartition activités</strong><small>V1.4</small></div></div>
+    <button id="sidebarToggle" class="sidebar-toggle" type="button" title="Ouvrir le menu" aria-label="Ouvrir le menu">☰</button>
     <div class="nav-title">MON ESPACE</div>
     <button class="nav active" data-view="space">⌂ <span>Ma saisie</span></button>
     <button class="nav" data-view="history">▤ <span>Mon suivi</span></button>
+    <button class="nav" data-view="myreports">▥ <span>Mes reports</span></button>
     <div id="reportingNav" class="hidden">
       <div class="nav-title">REPORTING</div>
       <button class="nav" data-view="reporting">▥ <span>Reporting</span></button>
@@ -51,9 +53,16 @@
       </section>
 
 
+
+      <section id="view-myreports" class="view">
+        <div class="pagehead"><div><span class="pill">MON ESPACE</span><h2>Mes reports</h2><p>Reports publiés pour votre profil. Les données restent limitées à votre périmètre d'accès.</p></div></div>
+        <div id="myReportsList" class="published-reports"></div>
+      </section>
+
       <section id="view-reporting" class="view">
-        <div class="pagehead"><div><span class="pill">REPORTING</span><h2>Reporting</h2><p>Construisez un rapport sur les affectations ou la capacité de présence.</p></div><button id="exportReport" class="secondary">Exporter CSV</button></div>
+        <div class="pagehead"><div><span class="pill">REPORTING</span><h2>Reporting</h2><p>Construisez un rapport. Le OWNER peut l’enregistrer et le publier dans « Mes reports ».</p></div><div class="head-actions"><button id="newReport" class="secondary">Nouveau</button><button id="exportReport" class="secondary">Exporter CSV</button></div></div>
         <div id="reportMsg" class="alert hidden"></div>
+        <div id="reportSaveTools" class="card report-save-tools hidden"><div><h3 id="reportEditorTitle">Nouveau report</h3><p>Enregistrez la configuration courante avant de la publier.</p></div><label>Nom du report<input id="reportName" placeholder="Ex. Répartition des jours par projet"></label><label>Description<input id="reportDescription" placeholder="Description visible dans Mes reports"></label><button id="saveReport" class="primary">Enregistrer le report</button></div>
         <div class="card report-controls">
           <label>Source<select id="reportSource"><option value="allocations">Affectations activités</option><option value="capacity">Capacité de présence</option></select></label>
           <label>Du<input id="reportStart" type="date"></label>
@@ -72,6 +81,7 @@
           <div class="card"><div class="section-head"><div><h2 id="reportTitle">Rapport</h2><p id="reportSubtitle">Configurez puis générez le rapport.</p></div></div><div id="reportChartBox" class="chart-box"><div class="empty-state">Aucune donnée affichée.</div></div></div>
           <div class="card"><h3>Données agrégées</h3><div class="tablewrap"><table><thead><tr><th id="reportDimHeader">Dimension</th><th id="reportGroupHeader" class="hidden">Regroupement</th><th id="reportMeasureHeader">Valeur</th></tr></thead><tbody id="reportRows"><tr><td colspan="3">Aucun rapport généré.</td></tr></tbody></table></div></div>
         </div>
+        <div id="reportPublicationAdmin" class="card hidden"><div class="section-head"><div><h2>Publication des reports</h2><p>Le OWNER choisit quels reports sont visibles dans « Mes reports » et pour quelle audience.</p></div></div><div class="tablewrap"><table><thead><tr><th>Report</th><th>État</th><th>Audience</th><th>Actions</th></tr></thead><tbody id="savedReportRows"></tbody></table></div></div>
       </section>
 
       <section id="view-projects" class="view admin-view">
@@ -93,7 +103,7 @@
       <section id="view-setup" class="view admin-view">
         <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Initialisation</h2><p>Création des tables du module et chargement du référentiel initial.</p></div></div>
         <div id="setupMsg" class="alert hidden"></div>
-        <div class="card setup-card"><h3>Tables du module</h3><p>PROJETS, ACTIVITES, PROJETS_ACTIVITES, PROJETS_EQUIPES et AFFECTATIONS_ACTIVITES.</p><button id="initModule" class="primary">Initialiser / compléter le module</button></div>
+        <div class="card setup-card"><h3>Tables du module</h3><p>PROJETS, ACTIVITES, PROJETS_ACTIVITES, PROJETS_EQUIPES, AFFECTATIONS_ACTIVITES et REPORTS_ACTIVITES.</p><button id="initModule" class="primary">Initialiser / compléter le module</button></div>
       </section>
     </div>
   </main>
