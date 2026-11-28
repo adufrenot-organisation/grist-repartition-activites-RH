@@ -60,7 +60,8 @@
           <label>Au<input id="reportEnd" type="date"></label>
           <label>Dimension<select id="reportDimension"></select></label>
           <label>Mesure<select id="reportMeasure"></select></label>
-          <label>Type<select id="reportChart"><option value="bar">Barres</option><option value="line">Courbe</option><option value="pie">Camembert</option></select></label>
+          <label>Type<select id="reportChart"><option value="bar">Barres</option><option value="stacked">Barres empilées</option><option value="line">Courbe</option><option value="pie">Camembert</option></select></label>
+          <label id="reportGroupWrap" class="hidden">Regrouper par<select id="reportGroup"></select></label>
           <label>Équipe<select id="reportTeam"><option value="">Toutes</option></select></label>
           <label>Ressource<select id="reportResource"><option value="">Toutes</option></select></label>
           <label>Projet<select id="reportProject"><option value="">Tous</option></select></label>
@@ -69,7 +70,7 @@
         </div>
         <div class="report-grid">
           <div class="card"><div class="section-head"><div><h2 id="reportTitle">Rapport</h2><p id="reportSubtitle">Configurez puis générez le rapport.</p></div></div><div id="reportChartBox" class="chart-box"><div class="empty-state">Aucune donnée affichée.</div></div></div>
-          <div class="card"><h3>Données agrégées</h3><div class="tablewrap"><table><thead><tr><th id="reportDimHeader">Dimension</th><th id="reportMeasureHeader">Valeur</th></tr></thead><tbody id="reportRows"><tr><td colspan="2">Aucun rapport généré.</td></tr></tbody></table></div></div>
+          <div class="card"><h3>Données agrégées</h3><div class="tablewrap"><table><thead><tr><th id="reportDimHeader">Dimension</th><th id="reportGroupHeader" class="hidden">Regroupement</th><th id="reportMeasureHeader">Valeur</th></tr></thead><tbody id="reportRows"><tr><td colspan="3">Aucun rapport généré.</td></tr></tbody></table></div></div>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-# Répartition activités RH — V1.1
+# Répartition activités RH — V1.2
 
 Widget Grist de saisie prévisionnelle des temps par projet et activité.
 
@@ -22,3 +22,7 @@ Widget Grist de saisie prévisionnelle des temps par projet et activité.
 - `AFFECTATIONS_ACTIVITES`
 
 L'initialisation peut être lancée par un OWNER depuis l'interface.
+
+
+## V1.2
+Le Reporting propose aussi des barres empilées avec une seconde dimension de regroupement.
