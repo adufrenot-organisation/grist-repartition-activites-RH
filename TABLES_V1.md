@@ -42,3 +42,13 @@ Ressource (Ref:Ressources), Date_Debut (Date), Date_Fin (Date), Projet (Ref:PROJ
 - `Commentaire` Text
 
 Cette table contient les libellés configurables des sections et entrées du menu de l'application.
+
+
+## IMPORTS_ACTIVITES
+- Fichier_Nom Text
+- Date_Import DateTime
+- Importe_Par Text
+- Nb_Lignes Integer
+- Nb_Groupes Integer
+- Statut Text
+- Message Text

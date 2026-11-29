@@ -2,21 +2,25 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Répartition activités · V1.10</title>
-<link rel="stylesheet" href="styles.css?v=1.10">
+<title>Répartition activités · V1.12</title>
+<link rel="stylesheet" href="styles.css?v=1.12">
 <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
 </head>
 <body>
 <div class="shell sidebar-collapsed" id="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="mark">RH</div><div><strong data-label-key="APP_TITLE">Répartition activités</strong><small data-app-version>V1.10</small></div></div>
+    <div class="brand"><div class="mark">RH</div><div><strong data-label-key="APP_TITLE">Répartition activités</strong><small data-app-version>V1.12</small></div></div>
     <button id="sidebarToggle" class="sidebar-toggle" type="button" title="Ouvrir le menu" aria-label="Ouvrir le menu">☰</button>
     <div class="menu-section open" data-menu-section="space">
       <button class="menu-section-toggle" type="button"><span data-label-key="SECTION_SPACE">MON ESPACE</span><span class="chevron">⌄</span></button>
       <div class="menu-section-body">
         <button class="nav active" data-view="space">⌂ <span data-label-key="MENU_SPACE">Ma saisie</span></button>
         <button class="nav" data-view="history">▤ <span data-label-key="MENU_HISTORY">Mon suivi</span></button>
-        <div id="managerNav" class="hidden"><button class="nav" data-view="teamhistory">▦ <span data-label-key="MENU_TEAM_HISTORY">Mon équipe</span></button></div>
+        <div id="managerNav" class="hidden">
+          <button class="nav" data-view="teamhistory">▦ <span data-label-key="MENU_TEAM_HISTORY">Mon équipe</span></button>
+          <button class="nav" data-view="importactivities">⇧ <span data-label-key="MENU_IMPORT">Import activités</span></button>
+          <button class="nav" data-view="extract">⇩ <span data-label-key="MENU_EXTRACT">Extraction des saisies</span></button>
+        </div>
         <button class="nav" data-view="myreports">▥ <span data-label-key="MENU_MYREPORTS">Mes reports</span></button>
       </div>
     </div>
@@ -71,6 +75,21 @@
           <label>Au<input id="teamHistoryEnd" type="date"></label>
         </div>
         <div class="card"><div class="tablewrap"><table><thead><tr><th>Ressource</th><th>Période</th><th>Projet</th><th>Activité</th><th>%</th><th>Jours</th><th>Saisie</th></tr></thead><tbody id="teamHistoryRows"></tbody></table></div></div>
+      </section>
+
+      <section id="view-importactivities" class="view">
+        <div class="pagehead"><div><span class="pill">MON ESPACE</span><h2>Import activités</h2><p>Chargez un Excel/CSV, mappez les colonnes, contrôlez les périodes et validez avant écriture.</p></div></div>
+        <div id="importMsg" class="alert hidden"></div>
+        <div class="card import-step"><h3>1. Fichier</h3><div class="import-grid"><label>Fichier Excel / CSV<input id="importFile" type="file" accept=".xlsx,.xls,.csv"></label><label>Feuille<select id="importSheet"><option value="">—</option></select></label><label>Année par défaut<input id="importDefaultYear" type="number" min="2000" max="2100"></label><div class="report-run"><button id="readImport" class="secondary">Lire le fichier</button></div></div></div>
+        <div class="card import-step"><h3>2. Mapping des colonnes</h3><p class="muted">Pour la période, mappez soit Date début + Date fin, soit Semaine (+ Année ou année par défaut). Pour la charge, mappez soit Pourcentage, soit Nombre de jours.</p><div id="importMapping" class="mapping-grid"></div><div class="actions"><button id="analyzeImport" class="primary">Analyser et contrôler</button></div></div>
+        <div class="card import-step"><div class="section-head"><div><h3>3. Validation</h3><p>Les numéros de semaine sont convertis en dates avant validation.</p></div><div><strong id="importStats">0 ligne</strong></div></div><div class="tablewrap"><table><thead><tr><th>Ligne</th><th>Email</th><th>Ressource</th><th>Période</th><th>Semaine</th><th>Projet</th><th>Activité</th><th>%</th><th>Jours</th><th>Statut</th></tr></thead><tbody id="importPreviewRows"><tr><td colspan="10">Aucun fichier analysé.</td></tr></tbody></table></div><div class="actions"><button id="commitImport" class="primary" disabled>Valider l'import</button></div></div>
+      </section>
+
+      <section id="view-extract" class="view">
+        <div class="pagehead"><div><span class="pill">MON ESPACE</span><h2>Extraction des saisies</h2><p>Extraction hebdomadaire : une ligne par ressource / semaine / projet / activité.</p></div><div class="head-actions"><button id="exportExtractCsv" class="secondary">Exporter CSV</button><button id="exportExtractXlsx" class="secondary">Exporter Excel</button></div></div>
+        <div class="card report-controls"><label>Du<input id="extractStart" type="date"></label><label>Au<input id="extractEnd" type="date"></label><label>Équipe<select id="extractTeam"><option value="">Toutes</option></select></label><label>Ressource<select id="extractResource"><option value="">Toutes</option></select></label><label>Projet<select id="extractProject"><option value="">Tous</option></select></label><label>Activité<select id="extractActivity"><option value="">Toutes</option></select></label><div class="report-run"><button id="runExtract" class="primary">Afficher</button></div></div>
+        <div id="extractMsg" class="alert hidden"></div>
+        <div class="card"><div class="tablewrap"><table><thead><tr><th>Email</th><th>Ressource</th><th>Équipe</th><th>Année</th><th>Semaine</th><th>Début semaine</th><th>Fin semaine</th><th>Projet</th><th>Activité</th><th>%</th><th>Jours</th></tr></thead><tbody id="extractRows"><tr><td colspan="11">Aucune extraction générée.</td></tr></tbody></table></div></div>
       </section>
 
       <section id="view-myreports" class="view">
@@ -130,10 +149,11 @@
       <section id="view-setup" class="view admin-view">
         <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Initialisation</h2><p>Création des tables du module et chargement du référentiel initial.</p></div></div>
         <div id="setupMsg" class="alert hidden"></div>
-        <div class="card setup-card"><h3>Tables du module</h3><p>PROJETS, ACTIVITES, PROJETS_ACTIVITES, PROJETS_EQUIPES, AFFECTATIONS_ACTIVITES, REPORTS_ACTIVITES et PARAM_LIBELLES_APPLICATION.</p><button id="initModule" class="primary">Initialiser / compléter le module</button></div>
+        <div class="card setup-card"><h3>Tables du module</h3><p>PROJETS, ACTIVITES, PROJETS_ACTIVITES, PROJETS_EQUIPES, AFFECTATIONS_ACTIVITES, REPORTS_ACTIVITES, PARAM_LIBELLES_APPLICATION et IMPORTS_ACTIVITES.</p><button id="initModule" class="primary">Initialiser / compléter le module</button></div>
       </section>
     </div>
   </main>
 </div>
-<script src="app.js?v=1.10"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="app.js?v=1.12"></script>
 </body></html>

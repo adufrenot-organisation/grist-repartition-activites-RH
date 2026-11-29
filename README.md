@@ -46,3 +46,16 @@ Ajout du suivi collaborateurs pour MANAGER et OWNER.
 - Ajout des tableaux récapitulatifs Projet / Activités et Projet / Équipes.
 - Cache-busting sur `app.js` et `styles.css` pour éviter le chargement d’une ancienne version via GitHub/Grist.
 - La page Administration > Libellés menus reste accessible au OWNER.
+
+
+## V1.11
+- Import activités pour MANAGER / OWNER : Excel/CSV, choix feuille, mapping Ressource/Projet/Activité/%/Jours/Dates/Semaine/Année, conversion semaine ISO en dates et validation avant import.
+
+## V1.12
+- Email devient la clé métier obligatoire pour l’import et l’export des saisies.
+- Import : mapping obligatoire de la colonne Email ; aucune résolution par nom ou UUID.
+- Contrôle : email inconnu, hors périmètre ou dupliqué dans Ressources = erreur bloquante.
+- Extraction hebdomadaire : colonne Email ajoutée et placée en tête des exports CSV/Excel.
+- Extraction des saisies pour MANAGER / OWNER avec une ligne par semaine, numéro de semaine, dates de semaine, projet, activité, %, jours.
+- Export CSV et Excel.
+- Les droits restent limités au périmètre équipe du MANAGER et globaux pour OWNER.
