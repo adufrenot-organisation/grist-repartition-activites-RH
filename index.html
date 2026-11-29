@@ -2,32 +2,38 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Répartition activités · V1.9</title>
-<link rel="stylesheet" href="styles.css?v=1.9">
+<title>Répartition activités · V1.10</title>
+<link rel="stylesheet" href="styles.css?v=1.10">
 <script src="https://docs.getgrist.com/grist-plugin-api.js"></script>
 </head>
 <body>
 <div class="shell sidebar-collapsed" id="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="mark">RH</div><div><strong data-label-key="APP_TITLE">Répartition activités</strong><small data-app-version>V1.9</small></div></div>
+    <div class="brand"><div class="mark">RH</div><div><strong data-label-key="APP_TITLE">Répartition activités</strong><small data-app-version>V1.10</small></div></div>
     <button id="sidebarToggle" class="sidebar-toggle" type="button" title="Ouvrir le menu" aria-label="Ouvrir le menu">☰</button>
-    <div class="nav-title" data-label-key="SECTION_SPACE">MON ESPACE</div>
-    <button class="nav active" data-view="space">⌂ <span data-label-key="MENU_SPACE">Ma saisie</span></button>
-    <button class="nav" data-view="history">▤ <span data-label-key="MENU_HISTORY">Mon suivi</span></button>
-    <div id="managerNav" class="hidden"><button class="nav" data-view="teamhistory">▦ <span data-label-key="MENU_TEAM_HISTORY">Mon équipe</span></button></div>
-    <button class="nav" data-view="myreports">▥ <span data-label-key="MENU_MYREPORTS">Mes reports</span></button>
-    <div id="reportingNav" class="hidden">
-      <div class="nav-title" data-label-key="SECTION_REPORTING">REPORTING</div>
-      <button class="nav" data-view="reporting">▥ <span data-label-key="MENU_REPORTING">Reporting</span></button>
+    <div class="menu-section open" data-menu-section="space">
+      <button class="menu-section-toggle" type="button"><span data-label-key="SECTION_SPACE">MON ESPACE</span><span class="chevron">⌄</span></button>
+      <div class="menu-section-body">
+        <button class="nav active" data-view="space">⌂ <span data-label-key="MENU_SPACE">Ma saisie</span></button>
+        <button class="nav" data-view="history">▤ <span data-label-key="MENU_HISTORY">Mon suivi</span></button>
+        <div id="managerNav" class="hidden"><button class="nav" data-view="teamhistory">▦ <span data-label-key="MENU_TEAM_HISTORY">Mon équipe</span></button></div>
+        <button class="nav" data-view="myreports">▥ <span data-label-key="MENU_MYREPORTS">Mes reports</span></button>
+      </div>
     </div>
-    <div id="adminNav" class="hidden">
-      <div class="nav-title" data-label-key="SECTION_ADMIN">ADMINISTRATION</div>
-      <button class="nav" data-view="projects">◇ <span data-label-key="MENU_PROJECTS">Projets</span></button>
-      <button class="nav" data-view="activities">▦ <span data-label-key="MENU_ACTIVITIES">Activités</span></button>
-      <button class="nav" data-view="mapping">↔ <span data-label-key="MENU_MAPPING">Projets / Activités</span></button>
-      <button class="nav" data-view="teams">♧ <span data-label-key="MENU_TEAMS">Projets / Équipes</span></button>
-      <button class="nav" data-view="labels">✎ <span data-label-key="MENU_LABELS">Libellés menus</span></button>
-      <button class="nav" data-view="setup">⚙ <span data-label-key="MENU_SETUP">Initialisation</span></button>
+    <div id="reportingNav" class="menu-section open hidden" data-menu-section="reporting">
+      <button class="menu-section-toggle" type="button"><span data-label-key="SECTION_REPORTING">REPORTING</span><span class="chevron">⌄</span></button>
+      <div class="menu-section-body"><button class="nav" data-view="reporting">▥ <span data-label-key="MENU_REPORTING">Reporting</span></button></div>
+    </div>
+    <div id="adminNav" class="menu-section hidden" data-menu-section="admin">
+      <button class="menu-section-toggle" type="button"><span data-label-key="SECTION_ADMIN">ADMINISTRATION</span><span class="chevron">⌄</span></button>
+      <div class="menu-section-body">
+        <button class="nav" data-view="projects">◇ <span data-label-key="MENU_PROJECTS">Projets</span></button>
+        <button class="nav" data-view="activities">▦ <span data-label-key="MENU_ACTIVITIES">Activités</span></button>
+        <button class="nav" data-view="mapping">↔ <span data-label-key="MENU_MAPPING">Projets / Activités</span></button>
+        <button class="nav" data-view="teams">♧ <span data-label-key="MENU_TEAMS">Projets / Équipes</span></button>
+        <button class="nav" data-view="labels">✎ <span data-label-key="MENU_LABELS">Libellés menus</span></button>
+        <button class="nav" data-view="setup">⚙ <span data-label-key="MENU_SETUP">Initialisation</span></button>
+      </div>
     </div>
   </aside>
   <main class="content">
@@ -108,12 +114,12 @@
       <section id="view-mapping" class="view admin-view">
         <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Projets / Activités</h2><p>Choisissez les activités disponibles pour chaque projet.</p></div></div>
         <div class="card"><label class="select-block">Projet<select id="mappingProject"></select></label><div id="mappingRows" class="check-grid"></div><div class="actions"><button id="saveMapping" class="primary">Enregistrer</button></div></div>
-        <div class="card"><div class="section-head"><div><h3>Récapitulatif Projet / Activités</h3><p>Vue globale des associations actuellement actives.</p></div></div><div class="tablewrap"><table><thead><tr><th>Projet</th><th>Activités affectées</th><th>Nb</th></tr></thead><tbody id="mappingSummaryRows"></tbody></table></div></div>
+        <div class="card"><div class="section-head"><div><h3>Récapitulatif Projet / Activités</h3><p>Cliquez sur un projet pour afficher ou masquer ses activités.</p></div></div><div id="mappingSummaryRows" class="summary-accordion"></div></div>
       </section>
       <section id="view-teams" class="view admin-view">
         <div class="pagehead"><div><span class="pill">ADMINISTRATION</span><h2>Projets / Équipes</h2><p>Affectez les projets aux équipes autorisées.</p></div></div>
         <div class="card"><label class="select-block">Projet<select id="teamProject"></select></label><div id="teamRows" class="check-grid"></div><div class="actions"><button id="saveTeams" class="primary">Enregistrer</button></div></div>
-        <div class="card"><div class="section-head"><div><h3>Récapitulatif Projet / Équipes</h3><p>Vue globale des affectations actuellement actives.</p></div></div><div class="tablewrap"><table><thead><tr><th>Projet</th><th>Équipes affectées</th><th>Nb</th></tr></thead><tbody id="teamSummaryRows"></tbody></table></div></div>
+        <div class="card"><div class="section-head"><div><h3>Récapitulatif Projet / Équipes</h3><p>Cliquez sur un projet pour afficher ou masquer ses équipes.</p></div></div><div id="teamSummaryRows" class="summary-accordion"></div></div>
       </section>
 
       <section id="view-labels" class="view admin-view">
@@ -129,5 +135,5 @@
     </div>
   </main>
 </div>
-<script src="app.js?v=1.9"></script>
+<script src="app.js?v=1.10"></script>
 </body></html>
